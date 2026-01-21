@@ -1,0 +1,10 @@
+# Python dependencies for auto-wechat-qrcode
+# 自动化微信群二维码获取工具的 Python 依赖
+
+# macOS Vision framework Python bindings
+# macOS Vision 框架 Python 绑定
+pyobjc-framework-Vision>=10.0
+
+# macOS Quartz framework Python bindings (for screen capture)
+# macOS Quartz 框架 Python 绑定（用于屏幕截图）
+pyobjc-framework-Quartz>=10.0
