@@ -5,7 +5,7 @@ Use macOS Vision framework for OCR to find text position on screen.
 使用 macOS Vision 框架进行 OCR，找到指定文字的屏幕坐标。
 
 Author: Your Name
-License: MIT
+License: GNU General Public License v3.0 (GPLv3)
 """
 
 import subprocess

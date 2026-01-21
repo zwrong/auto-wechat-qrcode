@@ -7,189 +7,182 @@
 <a name="english"></a>
 ## English
 
-### 📱 Overview
+### 💡 What is this?
 
-Automatically capture WeChat group QR codes using macOS iPhone Mirroring and OCR technology.
+> **One sentence**: Use command-line instructions to control Mac's mouse and keyboard, clicking on the iPhone screen (via iPhone Mirroring) to automatically capture WeChat group QR codes.
 
-This tool uses:
-- **macOS iPhone Mirroring** - Mirror your iPhone screen to Mac
-- **macOS Vision Framework** - Built-in OCR for text recognition
-- **cliclick** - Command-line tool for mouse/keyboard automation
+**The key value of this project**: It provides an **approach/idea** for automatically capturing group QR codes, making it easy to update QR codes periodically.
 
-### 🖥️ Requirements
+### 🔧 Core Idea
 
-- macOS 15.0+ (Sequoia) with iPhone Mirroring support
-- iPhone with iOS 18+
-- Python 3.8+
-- [cliclick](https://github.com/BlueM/cliclick) - Install with `brew install cliclick`
-
-### 📦 Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/auto-wechat-qrcode.git
-cd auto-wechat-qrcode
-
-# Install Python dependencies
-pip install pyobjc-framework-Vision pyobjc-framework-Quartz
-
-# Install cliclick
-brew install cliclick
 ```
+Command Line → Control Mouse/Keyboard → Click iPhone Screen → Get QR Codes
+     ↓                   ↓                      ↓                  ↓
+  cliclick          Simulate clicks      iPhone Mirroring        Save
+  screen_ocr.py     Find UI elements     on Mac screen        QR images
+```
+
+### 🎯 How to Implement Your Own Automation
+
+To create your own automation script, you need to determine:
+
+1. **Click Coordinates** - Where to click on screen (x, y)
+2. **Keyboard Input** - What text to type
+3. **Operation Sequence** - The order of actions
+
+**Get coordinates using:**
+```bash
+# Method 1: Use our OCR tool
+python screen_ocr.py "Button Text"
+
+# Method 2: Use cliclick's position printing
+cliclick p:.   # Click anywhere, it prints the position
+```
+
+**Example operation sequence:**
+```
+1. Click search box      → coordinates: (758, 160)
+2. Type group name       → keyboard input: "GroupName"
+3. Click search result   → coordinates: (794, 270)
+4. Click menu button     → coordinates: (949, 145)
+5. Click QR code button  → use OCR to find "QR Code" text
+6. Click save button     → coordinates: (780, 848)
+7. Click back button     → coordinates: (607, 143)
+```
+
+### 📁 Files
+
+| File                    | Purpose                                 |
+| ----------------------- | --------------------------------------- |
+| `screen_ocr.py`         | Find text on screen, return coordinates |
+| `automation_example.sh` | Example script for batch processing     |
+| `config.example.sh`     | Configuration template                  |
 
 ### 🚀 Quick Start
 
-1. **Test OCR Tool**
-   ```bash
-   # Find text on screen (with 5-second countdown)
-   python screen_ocr.py "Search"
-   
-   # Find text immediately (no delay)
-   python screen_ocr.py --no-delay "群二维码"
-   ```
-
-2. **Setup Automation**
-   ```bash
-   # Copy and customize configuration
-   cp config.example.sh config.sh
-   
-   # Edit config.sh with your group names and screen coordinates
-   vim config.sh
-   ```
-
-3. **Run Automation**
-   ```bash
-   # Make script executable
-   chmod +x automation_example.sh
-   
-   # Run the automation
-   ./automation_example.sh
-   ```
-
-### ⚙️ Configuration
-
-Edit `config.sh` to customize:
-
-| Setting          | Description                               |
-| ---------------- | ----------------------------------------- |
-| `GROUP_NAMES`    | Array of group names to process           |
-| `WINDOW_X/Y`     | iPhone Mirroring window position          |
-| `SEARCH_BOX_X/Y` | Search box coordinates                    |
-| `QR_CODE_TEXT`   | Text on QR code button (e.g., "群二维码") |
-| `STEP_DELAY`     | Delay between operations (seconds)        |
-
-### 📍 Finding Coordinates
-
-Use the built-in OCR tool to find UI element positions:
-
 ```bash
-# This will print x,y coordinates of the text
-python screen_ocr.py "群二维码"
+# 1. Install dependencies
+brew install cliclick
+
+# Option A: using pip
+pip install -r requirements.txt
+
+# Option B: using uv
+uv pip install -r requirements.txt
+
+# Option C: using conda
+conda create -n auto-wechat python=3.10 -y
+conda activate auto-wechat
+pip install -r requirements.txt
+# (Or use pip: pip install -r requirements.txt)
+
+# 2. Configure
+cp config.example.sh config.sh
+# Edit config.sh with your group names and coordinates
+
+# 3. Run
+chmod +x automation_example.sh
+./automation_example.sh
 ```
 
-### ⚠️ Important Notes
+### ⚙️ Requirements
 
-1. **Switch to English Input** - Make sure your iPhone is using English input method
-2. **Keep iPhone Unlocked** - The iPhone must remain unlocked during automation
-3. **Adjust Coordinates** - Screen coordinates may vary based on resolution and window position
+- macOS 15.0+ (with iPhone Mirroring)
+- iPhone iOS 18+
+- Python 3.8+
+- cliclick (`brew install cliclick`)
 
 ---
 
 <a name="中文"></a>
-## 中文
+## 自动获取微信群二维码
 
-### 📱 概述
+### 💡 这是什么？
 
-使用 macOS iPhone 镜像和 OCR 技术自动获取微信群二维码。
+> **一句话总结**：利用输入指令的方式控制电脑的鼠标和键盘，点击 iPhone 的屏幕（通过 iPhone 镜像），完成自动获取群二维码的操作。
 
-本工具使用：
-- **macOS iPhone 镜像** - 将 iPhone 屏幕镜像到 Mac
-- **macOS Vision 框架** - 内置 OCR 文字识别
-- **cliclick** - 鼠标/键盘自动化命令行工具
+**项目核心价值**：提供一种自动获取群二维码的**思路和方法**，方便对群二维码进行定期更新。
 
-### 🖥️ 系统要求
+### 🔧 核心思路
 
-- macOS 15.0+ (Sequoia) 支持 iPhone 镜像
-- iPhone iOS 18+
-- Python 3.8+
-- [cliclick](https://github.com/BlueM/cliclick) - 安装命令：`brew install cliclick`
-
-### 📦 安装
-
-```bash
-# 克隆仓库
-git clone https://github.com/yourusername/auto-wechat-qrcode.git
-cd auto-wechat-qrcode
-
-# 安装 Python 依赖
-pip install pyobjc-framework-Vision pyobjc-framework-Quartz
-
-# 安装 cliclick
-brew install cliclick
 ```
+命令行指令 → 控制鼠标键盘 → 点击 iPhone 屏幕 → 获取二维码
+     ↓            ↓              ↓              ↓
+  cliclick     模拟点击      iPhone 镜像        保存
+  screen_ocr   查找元素      到 Mac 屏幕      二维码图片
+```
+
+### 🎯 如何实现你自己的自动化
+
+要创建自己的自动化脚本，你需要确定：
+
+1. **点击坐标** - 屏幕上的点击位置 (x, y)
+2. **键盘输入** - 要输入的文字内容
+3. **操作顺序** - 动作的执行顺序
+
+**获取坐标的方法：**
+```bash
+# 方法1：使用 OCR 工具
+python screen_ocr.py "按钮文字"
+
+# 方法2：使用 cliclick 打印位置
+cliclick p:.   # 点击任意位置，会打印坐标
+```
+
+**操作序列示例：**
+```
+1. 点击搜索框      → 坐标: (758, 160)
+2. 输入群名称      → 键盘输入: "群名称"
+3. 点击搜索结果    → 坐标: (794, 270)
+4. 点击菜单按钮    → 坐标: (949, 145)
+5. 点击二维码按钮  → 使用 OCR 查找 "群二维码" 文字
+6. 点击保存按钮    → 坐标: (780, 848)
+7. 点击返回按钮    → 坐标: (607, 143)
+```
+
+### 📁 文件说明
+
+| 文件                    | 用途                     |
+| ----------------------- | ------------------------ |
+| `screen_ocr.py`         | 在屏幕上找文字，返回坐标 |
+| `automation_example.sh` | 批量处理的示例脚本       |
+| `config.example.sh`     | 配置模板                 |
 
 ### 🚀 快速开始
 
-1. **测试 OCR 工具**
-   ```bash
-   # 在屏幕上查找文字（5秒倒计时）
-   python screen_ocr.py "搜索"
-   
-   # 立即查找（无延迟）
-   python screen_ocr.py --no-delay "群二维码"
-   ```
-
-2. **配置自动化**
-   ```bash
-   # 复制并自定义配置
-   cp config.example.sh config.sh
-   
-   # 编辑 config.sh，填入群名称和屏幕坐标
-   vim config.sh
-   ```
-
-3. **运行自动化**
-   ```bash
-   # 添加执行权限
-   chmod +x automation_example.sh
-   
-   # 运行自动化脚本
-   ./automation_example.sh
-   ```
-
-### ⚙️ 配置说明
-
-编辑 `config.sh` 自定义以下设置：
-
-| 设置项           | 说明                           |
-| ---------------- | ------------------------------ |
-| `GROUP_NAMES`    | 要处理的群名称数组             |
-| `WINDOW_X/Y`     | iPhone 镜像窗口位置            |
-| `SEARCH_BOX_X/Y` | 搜索框坐标                     |
-| `QR_CODE_TEXT`   | 二维码按钮文字（如"群二维码"） |
-| `STEP_DELAY`     | 操作间延迟（秒）               |
-
-### 📍 获取坐标
-
-使用内置 OCR 工具查找 UI 元素位置：
-
 ```bash
-# 这将打印文字的 x,y 坐标
-python screen_ocr.py "群二维码"
+# 1. 安装依赖
+brew install cliclick
+
+# 选项 A: 使用 pip
+pip install -r requirements.txt
+
+# 选项 B: 使用 uv
+uv pip install -r requirements.txt
+
+# 选项 C: 使用 conda
+conda create -n auto-wechat python=3.10 -y
+conda activate auto-wechat
+pip install -r requirements.txt
+
+# 2. 配置
+cp config.example.sh config.sh
+# 编辑 config.sh 填入你的群名称和坐标
+
+# 3. 运行
+chmod +x automation_example.sh
+./automation_example.sh
 ```
 
-### ⚠️ 注意事项
+### ⚙️ 系统要求
 
-1. **切换英文输入法** - 确保 iPhone 使用英文输入法
-2. **保持 iPhone 解锁** - 自动化过程中 iPhone 需保持解锁状态
-3. **调整坐标** - 屏幕坐标可能因分辨率和窗口位置而异
+- macOS 15.0+（支持 iPhone 镜像）
+- iPhone iOS 18+
+- Python 3.8+
+- cliclick（`brew install cliclick`）
 
 ---
 
 ## 📄 License
 
-MIT License - See [LICENSE](LICENSE) for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+GNU General Public License v3.0

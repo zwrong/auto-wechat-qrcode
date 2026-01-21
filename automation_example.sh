@@ -176,5 +176,5 @@ done
 
 echo ""
 echo "========================================"
-echo "All groups processed! / 所有群组处理完成！"
+echo "All groups processed! / 所有微信群处理完成！"
 echo "========================================"
